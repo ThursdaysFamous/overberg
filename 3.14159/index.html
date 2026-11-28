@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pie Recipe Book</title>
+<meta name="description" content="Adam Overberg’s pie recipe book: a triple-ginger Asian pear pie, a Honeycrisp apple and brie pie, and a peanut butter, jam and Nutella sandwich pie, with guided steps and timers.">
+<link rel="canonical" href="https://overberg.co/3.14159/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pie Recipe Book">
+<meta property="og:description" content="Three pies on one all-butter crust, written in grams, with guided steps and built-in timers.">
+<meta property="og:url" content="https://overberg.co/3.14159/">
+<!-- GoatCounter — cookieless page counts, same as the rest of overberg.co -->
+<script data-goatcounter="https://overbergco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen helper: warm, plain, readable with floury hands
+   IDEA a home cookbook whose pages keep time: contents page of pies, each recipe a schedule with hanging clock times and timers
+   PICTURE each pie drawn from above, building stage by stage as steps are ticked off
+   COLOUR molasses-brown band, pear-gold support, oven-hot vermilion for timers; white page, deep brown at night
+   TYPE Fraunces 800 display + Figtree text
+   LAYOUT contents: title band then three pies in a row (stacked rows on phones); recipe: title and planner left, pie right, steps in one column, timer dock pinned to bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b130d);--ink:light-dark(#2b1b10,#f3e8db);--mute:light-dark(#6f5b4b,#b9a690);--line:light-dark(#ecdfd1,#3a2a1e);--card:light-dark(#fbf6ef,#241911);--band:light-dark(#3b2314,#2a180d);--bandink:#f7ecdd;--gold:#e5b54a;--goldsoft:light-dark(#fcf1d6,#33270f);--hot:#d94a17;--hottext:light-dark(#b23a0e,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body.has-dock{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"t pie" "plan pie";gap:8px 40px;align-items:center}
+.t{grid-area:t;align-self:end}
+.pie{grid-area:pie;text-align:center}
+.plan{grid-area:plan;align-self:start}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+.sub{margin:12px 0 0;color:#e4d4c1;max-width:54ch}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 6px;color:var(--gold);font-weight:700;text-decoration:none}
+.hero svg.big{width:min(100%,290px);aspect-ratio:1;display:block;margin:0 auto}
+.hero svg.big.pop{animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.6}to{transform:none;opacity:1}}
+.stageTxt{margin:10px 0 0;font-weight:700;color:var(--gold)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid #7a5639;border-radius:24px;padding:3px;gap:3px;margin-top:18px;background:#24140a}
+.seg button{min-height:40px;padding:6px 14px;border-radius:20px;border:0;background:transparent;color:var(--bandink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2b1b10}
+.times{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:end}
+.times label{display:grid;gap:4px;font-size:14px;color:#e4d4c1}
+input[type=time]{font:inherit;font-size:18px;font-weight:700;padding:8px 10px;min-height:44px;border-radius:10px;border:1px solid #7a5639;background:#24140a;color:var(--bandink);color-scheme:dark;width:9.5em}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid transparent;font-weight:700;line-height:1.2;text-decoration:none;display:inline-flex;align-items:center}
+.btn.gold{background:var(--gold);color:#2b1b10}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:default}
+.bar{height:8px;border-radius:8px;background:#5a3a24;overflow:hidden;margin-top:22px;max-width:520px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.prog{margin:10px 0 0}
+.prog strong{color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:14px;color:#d2bea8;margin:12px 0 0;max-width:62ch}
+h2{font-size:clamp(28px,4vw,36px)}
+.lede{margin:10px 0 0;max-width:65ch;color:var(--mute)}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px}
+.toci{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;padding:8px;border-radius:18px}
+.toci:hover{background:var(--card)}
+.toci svg{width:100%;max-width:230px;aspect-ratio:1;margin:0 auto 10px;display:block}
+.toci h3{font-size:26px}
+.toci p{margin:0;color:var(--mute)}
+.toci .go{color:var(--hottext);font-weight:700;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px;align-items:start}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;font-size:18px;cursor:pointer}
+details ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:4px}
+.shop{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:15px}
+.shop td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+.shop td:last-child{text-align:right;padding-left:14px;white-space:nowrap}
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.step{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 20px;padding:24px 0;border-top:1px solid var(--line)}
+.when{text-align:right}
+.clk{display:block;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.ap{font-family:Figtree,sans-serif;font-size:14px;font-weight:700;margin-left:2px;color:var(--mute);letter-spacing:0}
+.dur{display:block;margin-top:6px;font-size:14px;color:var(--mute);white-space:nowrap}
+.body h3{font-size:24px}
+.upnext,.tag{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--hottext)}
+.tag{margin:8px 0 0}
+.step.now{background:var(--goldsoft);border-radius:18px;padding:24px 20px;margin-inline:-20px;border-top-color:transparent}
+.step.now+.step{border-top-color:transparent}
+.step.done .more{display:none}
+.step.done h3,.step.done .clk{color:var(--mute)}
+.step.done h3{text-decoration:line-through;text-decoration-thickness:2px}
+.ing{list-style:none;padding:12px 16px;margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;gap:6px}
+.step.now .ing{background:var(--bg)}
+.ck{display:flex;gap:12px;align-items:flex-start;min-height:34px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:#c98a1c;flex:none}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.ck b{font-variant-numeric:tabular-nums}
+.do{margin:14px 0 0;padding-left:1.3em;display:grid;gap:8px;max-width:68ch}
+.why,.tip{margin:12px 0 0;font-size:15px;color:var(--mute);max-width:65ch}
+.why b,.tip b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tbtn{background:var(--hot);color:#fff}
+.done-btn{margin-top:18px}
+.step.done .done-btn{margin-top:10px;color:var(--mute)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:14px;resize:vertical}
+.foot{font-size:14px;color:var(--mute);margin-top:28px;max-width:72ch}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;background:var(--band);color:var(--bandink);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+#dock[hidden]{display:none}
+.tm{display:flex;align-items:center;gap:10px;background:#24140a;border-radius:12px;padding:6px 6px 6px 14px;flex:1 1 240px}
+.tl{font-weight:700;font-size:15px}
+.tr{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm .btn{border-color:#f7ecdd;color:#f7ecdd;background:transparent}
+.tm.fin{background:var(--hot);animation:pulse .8s ease-in-out infinite alternate}
+.tm.flash{outline:3px solid var(--gold)}
+@keyframes pulse{to{background:#a8330a}}
+@media(prefers-reduced-motion:reduce){.hero svg.big.pop,.tm.fin{animation:none}.bar i{transition:none}}
+@media(max-width:800px){.toc{grid-template-columns:minmax(0,1fr);gap:8px}.toci{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;align-items:center}.toci svg{grid-row:span 4;max-width:110px;margin:0}}
+@media(max-width:600px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "pie" "plan";gap:18px}
+.hero svg.big{width:min(64vw,230px)}
+.step{grid-template-columns:4.4em minmax(0,1fr);gap:0 14px}
+.clk{font-size:22px}
+.ap{font-size:13px}
+.body h3{font-size:20px}
+.step.now{padding:20px 12px;margin-inline:-12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pl" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6cfc4"/></radialGradient><radialGradient id="dg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f8e6c0"/><stop offset="1" stop-color="#e0c088"/></radialGradient></defs></svg>
+<main id="app"></main>
+<div id="dock" hidden></div>
+<script>
+{
+const KEY='pie-book-v1';
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
+const fmt=x=>{if(x>=1000)return String(Math.round(x/10)*10);if(x>=10)return String(Math.round(x));return (Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'')};
+const g=x=>fmt(x)+' g';
+const gr=(a,b)=>fmt(a)+'–'+fmt(b)+' g';
+const I=(k,v,t,v2)=>({k,v,t,v2});
+const clock=ms=>{const d=new Date(ms),h=d.getHours();return [`${h%12||12}:${pad(d.getMinutes())}`,h<12?'am':'pm']};
+const fmtDur=m=>m>=60?`${Math.floor(m/60)} hr${m%60?' '+(m%60)+' min':''}`:`${m} min`;
+const fmtTot=m=>{const r=Math.round(m/5)*5;return `about ${Math.floor(r/60)} h ${r%60} min`};
+const toInput=ms=>{const d=new Date(ms);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fromInput=v=>{const [H,M]=v.split(':').map(Number);const d=new Date();d.setHours(H,M,0,0);return d.getTime()};
+const fmtLeft=ms=>{const s=Math.ceil(Math.max(0,ms)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`};
+const BUTTER='Land O’Lakes salted butter';
+
+/* ---------- shared crust steps ---------- */
+function crust(deep,ww){
+  const fl=deep?180:150,w=ww?(deep?[65,95]:[50,70]):(deep?[60,90]:[45,60]);
+  const ing=[I('flour',ww?fl*.6:fl,'all-purpose flour')];
+  if(ww)ing.push(I('wwflour',fl*.4,'whole wheat flour (regular whole wheat tastes the most like wheat toast)'));
+  ing.push(I('sugar',deep?14:12,'granulated sugar'),I('salt',deep?1.3:0.6,'Morton kosher salt (cut back for the salted butter)'),I('butter',deep?142:113,BUTTER+', very cold, in ½-inch cubes'),I('water',w[0],'ice water',w[1]));
+  return [
+    {id:'dough',title:'Make the dough',at:0,dur:15,stage:1,ing,
+     do:[`Whisk the ${ww?'flours':'flour'}, sugar and salt in a bowl.`,'Cut in the butter with a pastry cutter, two forks or your fingertips until the biggest pieces are the size of peas.',`Sprinkle on ${g(w[0])} ice water and toss with a fork. Add more about 5 g at a time, up to ${g(w[1])}, just until a squeezed handful holds together.`,'Press into a 1-inch-thick disk and wrap it tightly.'],
+     why:ww?'Whole wheat soaks up more water and makes a more delicate dough, so expect the higher end of the water and handle it gently. King Arthur says a 25% swap is barely noticeable; this is 40%, so you’ll taste the wheat, which is the point.':'Visible bits of butter turn into flaky layers. Stop mixing as soon as it holds; overworked dough bakes up tough.'},
+    {id:'chill',title:'Chill the dough for 1 hour',at:15,dur:60,stage:1,do:['Refrigerate the wrapped disk for at least 1 hour. Up to 2 days is fine.','Start the timer, then do the steps marked “while the dough chills.”'],timers:[[60,'Dough chill','Start 1-hour timer']]}
+  ];
+}
+const rollStep=(deep,extra)=>({id:'roll',title:'Heat the oven, roll and fit the crust',at:75,dur:15,stage:2,
+  do:['Heat the oven to 400°F (200°C) with a foil-lined rimmed baking sheet on the lower-middle rack. Start it now, since it needs 20–30 minutes.',`Roll the dough on a floured counter into a ${deep?13:12}-inch round, turning it often so it doesn’t stick.`,`Ease it into a ${deep?'deep-dish':'standard'} 9-inch pie plate without stretching. Trim to a ½-inch overhang, tuck it under and crimp.`].concat(extra||[]),
+  tip:'<b>Trouble:</b> patch cracks with scraps. If the dough turns soft or sticky, chill it 10 minutes and carry on.'});
+const freezeStep=o=>Object.assign({id:'freeze',title:'Freeze the crust',at:90,dur:15,stage:2,do:['Freeze the crust for 15 minutes, or refrigerate it for 30.'],timers:[[15,'Crust in freezer','Start 15-min timer']]},o||{});
+const parbakeStep=()=>({id:'parbake',title:'Par-bake the crust',at:105,dur:28,dl:'25–30 min',stage:3,
+  do:['Line the frozen crust with foil or crumpled parchment, pressed into the corners, and fill it to the rim with weights.','Bake on the hot sheet for about 20 minutes, until the edges are set.','Carefully lift out the liner and weights (they’re hot). Bake 5–8 minutes more, until the bottom looks dry and pale gold.','Turn the oven down to 375°F (190°C) and leave the sheet in.'],
+  why:'A juicy filling on raw dough gives a soggy bottom. King Arthur recommends par-baking for crumb-topped fruit pies.',
+  tip:'<b>Optional crust dust:</b> mix about 3 g flour with 4 g sugar and sprinkle it over the warm bottom before filling.',
+  timers:[[20,'Par-bake with weights','20-min timer'],[6,'Par-bake, uncovered','6-min timer']]});
+const finishBake=(at,deep,extra)=>({id:'bake2',title:'Finish baking',at,dur:deep?45:38,dl:deep?'30–50 min':'25–40 min',stage:6,
+  do:['Bake until the filling bubbles thickly in the center (peek through cracks in the topping) and the streusel is deep golden.','Check at 25 minutes, then every 5.','With a thermometer, the center should read at least 195°F (90°C).','If the topping or crust edge darkens before the center bubbles, tent it loosely with foil.'].concat(extra||[]),
+  why:'The edges bubble first, and the center is the last part to get hot enough for the tapioca to thicken, so the center is what counts.',
+  timers:[[25,'First check','25-min timer'],[5,'Check again','5-min timer']]});
+
+/* ---------- recipes ---------- */
+const RECIPES={
+pear:{short:'Pear',title:'Triple-Ginger Asian Pear Pie',
+  blurb:'Fresh, ground and crystallized ginger with Asian pears under an oat streusel.',
+  sub:'Fresh, ground and crystallized ginger with Asian pears, lemon and dark brown sugar, under a crystallized-ginger oat streusel.',
+  status:'I baked this on Nov 26, 2026, then raised the filling 50%, so the new microwave and bake times are estimates.',
+  foot:'Method follows King Arthur Baking (par-baking, adding streusel late), America’s Test Kitchen (precooking pears) and Serious Eats (keeping the reduced juice). Nov 26, 2026: filling increased 50% after the first bake showed the plate had room.',
+  equip:['Kitchen scale','9-inch pie plate (standard or deep-dish)','Rimmed baking sheet and foil','Pie weights, or about 900 g dried beans or sugar','Parchment or extra foil to line the crust','Rolling pin, and a pastry cutter or two forks','Large microwave-safe bowl with a cover (or a Dutch oven)','Colander set over a bowl','Small saucepan','Microplane for zest and ginger','Instant-read thermometer (optional but helpful)','Wire cooling rack'],
+  stages:['Ready to start','Dough made','Crust in the plate','Crust par-baked','Filled','Streusel on','Baked','Ready to slice'],final:7,
+  build(deep){const F=deep?1.4:1,S=deep?1.2:1;return [...crust(deep,false),
+    {id:'streusel',title:'Make the streusel',at:15,dur:10,stage:1,tag:'While the dough chills',
+     ing:[I('flour',90*S,'all-purpose flour'),I('oats',45*S,'old-fashioned rolled oats'),I('dbs',70*S,'dark brown sugar'),I('cginger',50*S,'crystallized ginger, minced fine'),I('gginger',0.9*S,'ground ginger'),I('cinn',0.7*S,'ground cinnamon'),I('butter',85*S,BUTTER+', melted and slightly cooled')],
+     do:['Mix the flour, oats, brown sugar, crystallized ginger and spices, breaking up any clumps of ginger so every piece gets coated.','Stir in the butter with a fork until it forms clumps.','Refrigerate until you need it.'],
+     why:'There’s no added salt because the salted butter already carries about that much. Fine, coated pieces of ginger are less likely to scorch.',
+     tip:`<b>Brown butter option:</b> browning cooks off water, so brown about ${g(106*S)}, let it cool a little, then weigh out ${g(85*S)} to use. Still no added salt.`},
+    {id:'prep',title:'Prep the flavorings and gear',at:25,dur:15,stage:1,tag:'While the dough chills',
+     ing:[I('zest',2.3*F,'lemon zest (grate it before juicing)'),I('ljuice',23*F,'lemon juice',34*F),I('fginger',6*F,`finely grated fresh ginger (up to ${g(9*F)} for more heat), stirred into the lemon juice`),I('tapioca',30*F,'tapioca starch, whisked in a small bowl with the next two'),I('gginger',1.4*F,'ground ginger'),I('cinn',1.2*F,'ground cinnamon')],
+     do:['Keep the zest separate from the juice.','Set out the pie weights (or about 900 g dried beans or sugar), foil or parchment, the microwave-safe bowl and its cover, a colander over a bowl, and a small saucepan.','Weigh the empty saucepan and write the number down. You’ll use it to check the syrup later.'],
+     why:'The zest cooks with the pears. The juice and fresh ginger go into the syrup after it boils, so they stay bright.'},
+    rollStep(deep),
+    freezeStep({title:'Freeze the crust and slice the pears',ing:[I('pears',1350*F,`Asian pears, weighed whole (about ${deep?8:6} medium; roughly ${g(1100*F)} once peeled and cored)`)],
+     do:['Freeze the crust for 15 minutes, or refrigerate it for 30.','Meanwhile, peel, core and slice the pears thin, about ⅛ inch (3–5 mm), straight into the microwave-safe bowl.'],
+     why:'Asian pears stay firm when baked. Thin slices come out tender-crisp instead of crunchy.'}),
+    parbakeStep(),
+    {id:'precook',title:'Precook and drain the pears',at:105,dur:deep?45:38,dl:deep?'35–50 min':'30–40 min',stage:3,tag:'While the crust par-bakes',
+     ing:[I('dbs',80*F,'dark brown sugar'),I('sugar',28*F,'granulated sugar'),I('salt',1.5*F,'Morton kosher salt'),{t:'the lemon zest'}],
+     do:['Toss the pears with the sugars, salt and zest.',deep?'That’s too many pears for one bowl. Microwave them covered in two batches, 8–12 minutes each, stirring every 3 minutes, or cook them covered in a Dutch oven over medium heat, stirring often, for 12–18 minutes. Stop when the slices look slightly translucent and have released their juice.':'Cover and microwave for 8–12 minutes, stirring every 3 minutes, until the slices look slightly translucent and have released their juice.','Tip them into the colander over a bowl and let them drain and steam for 20–30 minutes.'],
+     why:'This gets the water out before it reaches the crust, and shrinks the pile so more fruit fits.',
+     timers:[[3,'Pears: stir','3-min stir timer'],[25,'Pears draining','25-min drain timer']]},
+    {id:'reduce',title:'Boil the juice down to a syrup',at:120,dur:10,stage:3,tag:'While the pears drain',
+     do:['Pour the juice that has collected into the small saucepan, adding any more that drips later.',`Boil until it’s syrupy and down to ${gr(110*F,150*F)} of syrup. To check, set the pan on the scale on a folded towel you’ve tared, and subtract the empty pan’s weight.`,'Off the heat, stir in the lemon juice and fresh ginger.'],
+     why:'The juice holds the sugar and flavor. Reducing it, instead of pouring it off, keeps both and makes the set predictable.'},
+    {id:'fill',title:'Mix the filling and fill the crust',at:deep?150:140,dur:5,stage:4,
+     do:['Toss the drained pears with the tapioca and spice mix until there are no dry streaks, then fold in the warm syrup.','Spread it into the par-baked crust, pack it gently, and mound it slightly in the middle.']},
+    {id:'bake1',title:'Bake 20 minutes, no topping yet',at:deep?155:145,dur:20,stage:4,do:['Bake on the hot sheet at 375°F (190°C) for 20 minutes.'],why:'Holding the streusel back keeps the sugar and crystallized ginger from burning over the full bake.',timers:[[20,'First bake','20-min timer']]},
+    {id:'topping',title:'Add the streusel',at:deep?175:165,dur:2,stage:5,do:['Pull the pie out, scatter the streusel evenly out to the edges, and press it on lightly. Put it straight back in the oven.']},
+    finishBake(deep?177:167,deep),
+    {id:'cool',title:'Cool at least 4 hours',at:deep?222:205,dur:240,stage:7,
+     do:['Cool on a wire rack. If you cut it early, the filling runs.','Serve with vanilla ice cream, or lightly sweetened whipped cream with a pinch of ground ginger or cardamom.'],
+     tip:'<b>Storage:</b> loosely covered at room temperature for a day, then in the fridge for up to 3 days. Tapioca holds up to freezing, so you can wrap and freeze leftovers.',
+     timers:[[240,'Cooling','Start 4-hour timer']]}
+  ]}},
+
+'apple-brie':{short:'Apple-brie',title:'Honeycrisp Apple and Brie Pie',
+  blurb:'Honeycrisp apples over a layer of brie, with thyme and honey under a walnut-oat streusel.',
+  sub:'Precooked Honeycrisp apples piled over a layer of brie, with fresh thyme and a honey syrup, under a walnut-oat streusel.',
+  status:'Revised after my first bake: more brie, most of the rind trimmed, and a par-baked crust with a shielded edge to fix a soft bottom and burnt edges. Not yet baked this way.',
+  foot:'My first version was A Taste of Madness’s Brie and Apple Pie (Cathleen Childs), made with a store-bought crust and 125 g of brie. Precooking method from America’s Test Kitchen’s Deep-Dish Apple Pie, which notes it fits about twice the apples of a standard pie. Crust and late-streusel timing from King Arthur Baking. Honeycrisp notes from Bigger Bolder Baking’s apple tests.',
+  equip:['Kitchen scale','9-inch pie plate (standard or deep-dish)','Two rimmed baking sheets (one for the oven, one to cool the apples) and foil','Pie crust shield, or foil to make a ring','Pie weights, or about 900 g dried beans or sugar','Parchment or extra foil to line the crust','Rolling pin, and a pastry cutter or two forks','Dutch oven or large lidded pot','Colander set over a bowl','Small saucepan','Microplane for zest','Instant-read thermometer (optional but helpful)','Wire cooling rack'],
+  stages:['Ready to start','Dough made','Crust in the plate','Crust par-baked','Filled','Streusel on','Baked','Ready to slice'],final:7,
+  build(deep){const F=deep?1.4:1,S=deep?1.2:1;return [...crust(deep,false),
+    {id:'streusel',title:'Make the walnut streusel',at:15,dur:10,stage:1,tag:'While the dough chills',
+     ing:[I('flour',90*S,'all-purpose flour'),I('oats',40*S,'old-fashioned rolled oats'),I('dbs',60*S,'dark brown sugar'),I('walnuts',50*S,'walnuts, chopped'),I('cinn',0.6*S,'ground cinnamon'),I('butter',85*S,BUTTER+', melted and slightly cooled')],
+     do:['Mix the flour, oats, brown sugar, walnuts and cinnamon.','Stir in the butter with a fork until it forms clumps.','Refrigerate until you need it.'],
+     why:'No added salt, since the salted butter covers it. Walnuts, apple and brie are the same pairing as a cheese board.'},
+    {id:'prep',title:'Prep the brie, flavorings and gear',at:25,dur:10,stage:1,tag:'While the dough chills',
+     ing:[I('brie',170*F,'brie, cold, most of the rind trimmed, cut into 5 mm slices'),I('zest',1.5*F,'lemon zest (grate it before juicing)'),I('ljuice',15*F,'lemon juice'),I('honey',20*F,'honey'),I('thyme',1.5*F,'fresh thyme leaves, chopped'),I('tapioca',8*F,'tapioca starch')],
+     do:['Slice the brie straight from the fridge (15 minutes in the freezer makes it easier), then keep the slices in the fridge.','Keep the zest separate; the juice goes into the syrup later.','Set out the pie weights, a Dutch oven, a second rimmed baking sheet for cooling the apples, a colander over a bowl, and a small saucepan. Weigh the empty saucepan and write the number down.'],
+     why:'My first pie used 125 g of brie and wanted more, so this is about a third more. Trimming most of the rind gives a smoother, milder layer; leave a little on for an earthier edge.'},
+    {id:'slice',title:'Peel and slice the apples',at:35,dur:15,stage:1,tag:'While the dough chills',
+     ing:[I('apples',1450*F,`Honeycrisp apples, weighed whole (about ${deep?7:5} large; roughly ${g(1200*F)} once peeled and cored)`)],
+     do:['Peel, core and slice the apples ¼ inch (6 mm) thick.'],
+     why:'Honeycrisp holds its shape well but is very juicy, so the juice gets cooked out before the apples meet the crust.'},
+    {id:'precook',title:'Precook the apples',at:50,dur:deep?20:15,dl:deep?'15–20 min':'10–15 min',stage:1,tag:'While the dough chills',
+     ing:[I('dbs',45*F,'dark brown sugar'),I('sugar',20*F,'granulated sugar'),I('salt',0.8*F,'Morton kosher salt'),I('cinn',1.5*F,'ground cinnamon'),I('pepper',0.3*F,'finely ground black pepper (optional)'),{t:'the lemon zest'}],
+     do:['Toss the apples with the sugars, salt, cinnamon, pepper and zest, then tip everything into the Dutch oven.',`Cover and cook over medium heat, stirring often, ${deep?'15–20':'10–15'} minutes, until the apples are tender when poked with a fork but still hold their shape and the juices are gently simmering.`],
+     why:'Gentle precooking makes the apples’ pectin heat-stable, so the slices keep their shape through the bake instead of slumping, and far more apples fit. That’s America’s Test Kitchen’s deep-dish method.',
+     timers:[[deep?15:10,'Apples: first check','First-check timer']]},
+    {id:'coolapples',title:'Cool the apples on a sheet',at:deep?70:65,dur:30,stage:1,tag:'Runs into rolling the crust',
+     do:['Spread the apples and all their juice on the second rimmed baking sheet and let them cool, about 30 minutes.'],
+     timers:[[30,'Apples cooling','30-min timer']]},
+    rollStep(deep),
+    freezeStep(),
+    parbakeStep(),
+    {id:'drain',title:'Drain the apples and make the syrup',at:105,dur:15,stage:3,tag:'While the crust par-bakes',
+     do:['Tip the cooled apples into the colander over a bowl and shake to drain as much juice as you can.',`Boil the juice with the honey in the small saucepan until it’s syrupy and down to ${gr(60*F,90*F)} of syrup. Check it on the scale on a tared towel, subtracting the empty pan’s weight.`,'Off the heat, stir in the lemon juice.'],
+     why:'America’s Test Kitchen pours this juice off and uses no thickener. Boiling it down with honey keeps that apple flavor in the pie instead, and a little tapioca sets the syrup you add back.'},
+    {id:'fill',title:'Layer the brie and apples',at:135,dur:5,stage:4,
+     do:['Toss the drained apples with the tapioca and thyme until there are no dry streaks, then fold in the warm syrup.','Lay the cold brie slices over the bottom of the par-baked crust in an even layer, stopping just short of the edge.','Pile the apples over the brie and mound them slightly in the middle.'],
+     why:'The brie melts into a creamy layer under the apples. Stopping short of the edge keeps it from running up and over the crimp.',
+     tip:'<b>If the bottom comes out greasy or soft:</b> try tucking the brie between two layers of apples instead, so less melted cheese sits against the crust.'},
+    {id:'bake1',title:'Shield the edge and bake 20 minutes',at:140,dur:20,stage:4,do:['Cover the crimp with a pie shield, or a foil ring: cut a 7-inch circle out of the middle of a 12-inch square of foil and drape the ring over the edge.','Bake on the hot sheet at 375°F (190°C) for 20 minutes, with no topping yet.'],why:'The crimp has already been par-baked and has up to an hour more in the oven, which is how my first pie’s edges burned. Holding the streusel back keeps the sugar and walnuts from scorching too.',timers:[[20,'First bake','20-min timer']]},
+    {id:'topping',title:'Add the streusel',at:160,dur:2,stage:5,do:['Pull the pie out, scatter the streusel evenly out to the edges, and press it on lightly. Put it straight back in the oven.']},
+    finishBake(162,deep,['Leave the edge shield on. Take it off for the last 10 minutes only if the crimp still looks pale.','A little brie bubbling up at the edges is fine.']),
+    {id:'cool',title:'Cool at least 2½ hours',at:deep?207:200,dur:150,stage:7,
+     do:['Cool on a wire rack so the juices set.','Brie is best melty: warm slices for 10 minutes in a 300°F (150°C) oven before serving. A drizzle of honey on top is good too.'],
+     tip:'<b>Storage:</b> because of the cheese, refrigerate leftovers once the pie has cooled, for up to 3 days, and rewarm slices.',
+     timers:[[150,'Cooling','Start 2½-hour timer']]}
+  ]}},
+
+pbj:{short:'PB&J',title:'Late-Night Sandwich Pie',
+  blurb:'Crunchy natural peanut butter, strawberry jam and Nutella on a wheat-toast crust.',
+  sub:'A late-night sandwich of mine, as a pie: a wheat-toast crust sealed with Nutella, a crunchy natural peanut butter cream, a strawberry jam top and buttered toast crumbs.',
+  status:'New draft. The layers follow classic peanut butter cream pies, with a Nutella seal and a toast-crumb topping added. Not yet tested.',
+  foot:'Filling style follows classic no-bake peanut butter cream pies. The tip to loosen natural peanut butter with cream comes from Little Spoon Farm. Whole wheat crust guidance from King Arthur Baking and America’s Test Kitchen.',
+  equip:['Kitchen scale','9-inch pie plate (standard or deep-dish)','Rimmed baking sheet and foil','Pie weights, or about 900 g dried beans or sugar','Parchment or extra foil to line the crust','Rolling pin, and a pastry cutter or two forks','Toaster and a skillet','Zip-top bag (or a food processor) for crumbs','Hand or stand mixer and two bowls','Offset or flexible spatula','Airtight jar for the toast crumbs','Wire cooling rack'],
+  stages:['Ready to start','Dough made','Crust in the plate','Crust baked','Nutella layer','Peanut butter layer','Jam layer','Toast crumbs on','Ready to slice'],final:8,
+  build(deep){const F=deep?1.4:1,T=deep?1.2:1;return [...crust(deep,true),
+    {id:'crumbs',title:'Make the buttered toast crumbs',at:15,dur:20,stage:1,tag:'While the dough chills',
+     ing:[I('bread',60*T,`whole wheat bread (about ${deep?'2½':2} slices)`),I('butter',15*T,BUTTER),I('dbs',10*T,'dark brown sugar'),I('peanuts',40*T,'roasted salted peanuts, chopped')],
+     do:['Toast the bread until deep golden and dry, then let it sit a few minutes so it crisps.','Crush it into coarse crumbs in a zip-top bag with a rolling pin, or pulse it in a food processor.','Melt the butter in a skillet over medium heat, add the crumbs and brown sugar, and stir for 3–5 minutes until crisp and fragrant.','Let them cool, stir in the peanuts, and store airtight.'],
+     why:'This is the wheat toast from the sandwich, made crunchy enough to sit on a creamy pie.'},
+    rollStep(deep,['Take the cream cheese out of the fridge so it softens.']),
+    freezeStep(),
+    {id:'blind',title:'Bake the crust all the way',at:105,dur:35,dl:'30–35 min',stage:3,
+     do:['Line the frozen crust with foil or crumpled parchment, pressed into the corners, and fill it to the rim with weights.','Bake on the hot sheet for about 20 minutes, until the edges are set.','Carefully lift out the liner and weights. Bake 12–15 minutes more, until the crust is deep golden all over, bottom included. Whole wheat browns faster, so check at 10.'],
+     why:'The filling never goes in the oven, so the crust has to be fully baked now.',
+     timers:[[20,'Blind bake with weights','20-min timer'],[12,'Blind bake, uncovered','12-min timer']]},
+    {id:'coolcrust',title:'Cool the crust completely',at:140,dur:45,stage:3,do:['Cool the crust on a rack until it’s room temperature all the way through.'],timers:[[45,'Crust cooling','45-min timer']]},
+    {id:'nutella',title:'Seal the crust with Nutella',at:185,dur:20,stage:4,
+     ing:[I('nutella',150*F,'Nutella')],
+     do:['Microwave the Nutella for 15–20 seconds to loosen it.','Spread it evenly over the bottom of the crust and a little way up the sides.','Refrigerate 15 minutes to firm up.'],
+     why:'The chocolate-hazelnut layer keeps the creamy filling from softening the crust, and it sits right against the “toast,” like in the sandwich.',
+     timers:[[15,'Nutella setting','15-min timer']]},
+    {id:'pbcream',title:'Make the peanut butter filling',at:190,dur:15,stage:4,tag:'While the Nutella sets',
+     ing:[I('cc',170*F,'full-fat cream cheese, softened'),I('psugar',80*F,'powdered sugar'),I('pb',190*F,'crunchy natural peanut butter, stirred very well'),I('vanilla',4*F,'vanilla extract'),I('salt',0.5*F,'Morton kosher salt (only if your peanut butter is unsalted)'),I('cream',30*F,'heavy cream, to loosen'),I('cream',240*F,'cold heavy cream, to whip')],
+     do:['Beat the cream cheese and powdered sugar with a mixer until smooth and fluffy, about 2 minutes.','Stir the peanut butter in its jar until no oil pools on top and there are no dry pockets, then weigh it out. Beat it in with the vanilla, plus the salt if you need it.',`Beat in the ${g(30*F)} of cream to loosen it to a thick brownie-batter texture.`,'In a second bowl, whip the cold cream to stiff peaks. Fold a third of it into the peanut butter mixture to lighten it, then fold in the rest.'],
+     why:'Natural peanut butter separates, which is why many recipes avoid it. Stirring it completely and loosening the base with cream before folding keeps the filling smooth and keeps the real-peanut crunch.'},
+    {id:'fill',title:'Fill and chill 1 hour',at:205,dur:60,stage:5,
+     do:['Spread the peanut butter filling over the Nutella and smooth the top.','Refrigerate 1 hour, until the surface is firm enough to spread jam on.'],
+     timers:[[60,'Filling chill','1-hour timer']]},
+    {id:'jam',title:'Spread the jam',at:265,dur:10,stage:6,
+     ing:[I('jam',200*F,'strawberry jam')],
+     do:['Stir the jam until smooth and spreadable. If it’s stiff, warm it 10 seconds and let it cool back to room temperature first, since warm jam melts the filling.','Spread it over the filling, all the way to the crust.'],
+     tip:`<b>Optional:</b> fold ${g(100*F)} finely diced fresh strawberries into the jam for more fruit.`},
+    {id:'chill2',title:'Chill until set',at:275,dur:180,stage:6,do:['Refrigerate at least 3 more hours, or overnight.'],timers:[[180,'Final chill','3-hour timer']]},
+    {id:'serve',title:'Top with toast crumbs and serve',at:455,dur:5,stage:8,
+     do:['Just before serving, scatter the toast crumbs and peanuts over the top, or over each slice so they stay crunchy.','Slice with a sharp knife dipped in hot water and wiped between cuts.'],
+     tip:'<b>Storage:</b> keep the pie covered in the fridge for up to 3 days. Keep leftover toast crumbs airtight at room temperature.'}
+  ]}}
+};
+const ORDER=['pear','apple-brie','pbj'];
+const LBL={flour:'All-purpose flour',wwflour:'Whole wheat flour',sugar:'Granulated sugar',dbs:'Dark brown sugar',salt:'Morton kosher salt',butter:BUTTER,oats:'Old-fashioned rolled oats',cginger:'Crystallized ginger',gginger:'Ground ginger',cinn:'Ground cinnamon',pears:'Asian pears, whole',fginger:'Fresh ginger, grated',zest:'Lemon zest',ljuice:'Lemon juice',tapioca:'Tapioca starch',apples:'Honeycrisp apples, whole',brie:'Brie',honey:'Honey',thyme:'Fresh thyme leaves',walnuts:'Walnuts',pepper:'Black pepper (optional)',nutella:'Nutella',cc:'Cream cheese, full-fat',psugar:'Powdered sugar',pb:'Crunchy natural peanut butter',vanilla:'Vanilla extract',cream:'Heavy cream',jam:'Strawberry jam',bread:'Whole wheat bread',peanuts:'Roasted salted peanuts'};
+
+/* ---------- state ---------- */
+const st={size:'std',r:{},timers:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{if(!st.r.pear){const old=JSON.parse(localStorage.getItem('ginger-pear-pie-v1')||'null');if(old&&old.notes)st.r.pear={start:null,done:{},ing:{},notes:old.notes}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rs=id=>st.r[id]||(st.r[id]={start:null,done:{},ing:{},notes:''});
+const deep=()=>st.size==='deep';
+const stepsOf=id=>RECIPES[id].build(deep());
+const totalOf=steps=>Math.max(...steps.map(s=>s.at+s.dur));
+const startOf=id=>rs(id).start??Math.ceil(Date.now()/300000)*300000;
+const curIdx=(id,steps)=>steps.findIndex(s=>!rs(id).done[s.id]);
+const stageOf=(id,steps)=>steps.reduce((m,s)=>rs(id).done[s.id]?Math.max(m,s.stage):m,0);
+const route=()=>{const h=location.hash.slice(1);return RECIPES[h]?h:null};
+
+/* ---------- pie drawings ---------- */
+let seed=1;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pt=(r,a)=>[+(r*Math.cos(a)).toFixed(1),+(r*Math.sin(a)).toFixed(1)];
+const CR={raw:['#f3ddb0','#d6b77c','#ead09c'],par:['#e2b467','#b8843c','#d9a85a'],baked:['#c4843a','#97591f','#b8772f']};
+const plate=()=>'<ellipse cx="7" cy="11" rx="101" ry="99" fill="#000" opacity=".3"/><circle r="101" fill="url(#pl)"/><circle r="89" fill="none" stroke="#b9b0a2" stroke-width="1.5" opacity=".7"/>';
+const doughDisk=()=>'<circle cx="5" cy="7" r="60" fill="#000" opacity=".14"/><circle r="60" fill="url(#dg)" stroke="#d6b77c" stroke-width="2"/><path d="M-40 -28A49 49 0 0 1 8 -50" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>';
+function shell(c){let s='';for(let i=0;i<30;i++){const [x,y]=pt(86,i/30*Math.PI*2);s+=`<circle cx="${x}" cy="${y}" r="9.5"/>`}return `<g fill="${c[0]}" stroke="${c[1]}" stroke-width="1.3">${s}</g><circle r="86" fill="${c[0]}"/><circle r="75" fill="${c[2]}" stroke="${c[1]}" stroke-width="1.5"/>`}
+function slices(f,s){let h='';[[57,16,17,6.5],[34,11,13,5.5],[13,6,9,4]].forEach(([r,n,rx,ry])=>{for(let i=0;i<n;i++)h+=`<ellipse rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width=".9" transform="rotate(${(i/n*360).toFixed(1)}) translate(${r} 0) rotate(68)"/>`});return h}
+function crumbs(n,pal,r0,r1,s0,s1){let h='';for(let i=0;i<n;i++){const [x,y]=pt(r0+(r1-r0)*Math.sqrt(rnd()),rnd()*Math.PI*2);h+=`<circle cx="${x}" cy="${y}" r="${(s0+rnd()*s1).toFixed(1)}" fill="${pal[Math.floor(rnd()*pal.length)]}"/>`}return h}
+function chips(n,col,sz,rmax){let h='';for(let i=0;i<n;i++){const [x,y]=pt(rmax*Math.sqrt(rnd()),rnd()*Math.PI*2);h+=`<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz}" height="${sz}" rx="1" fill="${col}" transform="rotate(${Math.floor(rnd()*90)} ${x} ${y})"/>`}return h}
+function bubbles(n){let h='';for(let i=0;i<n;i++){const [x,y]=pt(30+rnd()*42,rnd()*Math.PI*2),r=2.5+rnd()*2;h+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="#a3501a"/><circle cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" r="1" fill="#f2b36b"/>`}return h}
+function wedge(edge){const a1=-112*Math.PI/180,a2=-68*Math.PI/180,R=101,p=(r,a)=>pt(r,a).join(' ');return `<path d="M0 0L${p(R,a1)}A${R} ${R} 0 0 1 ${p(R,a2)}Z" fill="url(#pl)"/><path d="M${p(88,a1)}L0 0L${p(88,a2)}" fill="none" stroke="${edge}" stroke-width="3" stroke-linejoin="round"/>`}
+const shine=()=>'<path d="M-72 -60A94 94 0 0 1 -22 -91" stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>';
+const RAWC=['#d9a35e','#c88a45','#e6b871','#b97b3b'],BAKEDC=['#b06d2c','#9a5b22','#c8843e','#8a4d1c'];
+const DRAW={
+  pear(s){seed=11;let h=plate();if(s===1)h+=doughDisk();if(s>=2)h+=shell(s>=6?CR.baked:s>=3?CR.par:CR.raw);if(s>=4)h+=slices(s>=6?'#eecd85':'#f5e6b8','#cfa954');if(s>=5)h+=crumbs(190,s>=6?BAKEDC:RAWC,0,76,2.2,3.6)+chips(26,s>=6?'#d9a03a':'#f0c24f',4,72);if(s>=6)h+=bubbles(8);if(s>=7)h+=wedge('#e3c27a');return h+shine()},
+  'apple-brie'(s){seed=23;let h=plate();if(s===1)h+=doughDisk();if(s>=2)h+=shell(s>=6?CR.baked:s>=3?CR.par:CR.raw);if(s>=4)h+='<circle r="74" fill="#fbf1da"/>'+slices(s>=6?'#ecd29a':'#f7ead0','#c8a066');if(s>=5)h+=crumbs(170,s>=6?BAKEDC:RAWC,0,76,2.2,3.6)+chips(22,s>=6?'#6e4320':'#8a5a2b',5,72);if(s>=6)h+=bubbles(5);if(s>=7)h+=wedge('#fbf1da');return h+shine()},
+  pbj(s){seed=37;let h=plate();if(s===1)h+=doughDisk();if(s>=2)h+=shell(s>=3?CR.baked:CR.raw);if(s>=4)h+='<circle r="75" fill="#4a2a17"/>';if(s>=5)h+='<circle r="72" fill="#c9935a"/>'+crumbs(45,['#a8703c','#b98048'],0,70,1.4,1.8);if(s>=6)h+='<circle r="63" fill="#b5162b"/><path d="M-38 -36A52 52 0 0 1 8 -54" stroke="#ff8a96" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>'+crumbs(14,['#d63a4c'],0,56,2,2.5);if(s>=7)h+=crumbs(95,['#a8692c','#c78a45','#8c5520','#d9a35e'],46,74,2,3)+crumbs(18,['#e8bd85','#d4a066'],50,72,3,2);if(s>=8)h+=wedge('#c9935a');return h+shine()}
+};
+
+/* ---------- views ---------- */
+const sizeToggle=()=>`<div class="seg" role="group" aria-label="Pie plate size"><button data-size="std" aria-pressed="${!deep()}">Standard 9-inch</button><button data-size="deep" aria-pressed="${deep()}">Deep-dish 9-inch</button></div>`;
+function contentsHTML(){
+  return `<header class="band hero"><div class="wrap" style="display:block">
+    <a class="back" href="https://overberg.co/">← overberg.co</a><h1>Pie Recipe Book</h1>
+    <p class="sub">Three pies on the same all-butter crust, written in grams. The salt is set for the Land O’Lakes salted butter and Morton kosher salt I use. With unsalted butter, add about 1.8 g of salt to the crust (2.3 g for deep-dish) and 1.4 g to a streusel (1.7 g).</p>
+    ${sizeToggle()}
+    <p class="note">The size switch applies to every recipe. Deep-dish amounts use a bigger crust, 1.4 times the filling and 1.2 times the topping. They’re estimates, not tested yet.</p>
+  </div></header>
+  <section class="band"><div class="wrap">
+    <h2>Recipes</h2>
+    <div class="toc">${ORDER.map(id=>{const R=RECIPES[id],steps=stepsOf(id),n=steps.filter(s=>rs(id).done[s.id]).length;
+      return `<a class="toci" href="#${id}"><svg viewBox="-112 -112 224 224" data-pie="${id}" data-st="${R.final}" role="img" aria-label="${R.title}"></svg><h3>${R.title}</h3><p>${R.blurb}</p><p>${fmtTot(totalOf(steps)).replace('about','About')} from start to first slice.${n&&n<steps.length?` ${n} of ${steps.length} steps done.`:''}</p><span class="go">Open recipe</span></a>`}).join('')}</div>
+    <p class="foot">Every pie uses the same all-butter crust. The fruit pies par-bake it under a streusel; the sandwich pie swaps in 40% whole wheat and bakes it all the way. Timers only ring while this page is open.</p>
+  </div></section>`;
+}
+function stepHTML(id,s,i,ci,t0){
+  const t=clock(t0+s.at*60000),done=!!rs(id).done[s.id];
+  const ing=s.ing?`<ul class="ing">${s.ing.map((x,j)=>{const k=s.id+'-'+j,amt=x.v==null?'':`<b>${x.v2!=null?gr(x.v,x.v2):g(x.v)}</b> `;return `<li><label class="ck"><input type="checkbox" data-ing="${k}"${rs(id).ing[k]?' checked':''}><span>${amt}${x.t}</span></label></li>`}).join('')}</ul>`:'';
+  const acts=s.timers?`<div class="acts">${s.timers.map(([m,l,b])=>`<button class="btn tbtn" data-m="${m}" data-l="${l}">${b}</button>`).join('')}</div>`:'';
+  return `<li class="step${done?' done':''}${i===ci?' now':''}" id="st-${s.id}">
+    <div class="when"><span class="clk" data-at="${s.at}">${t[0]}<small class="ap">${t[1]}</small></span><span class="dur">${s.dl||fmtDur(s.dur)}</span></div>
+    <div class="body">${i===ci?'<p class="upnext">Up next</p>':''}<h3>${s.title}</h3>${s.tag?`<p class="tag">${s.tag}</p>`:''}
+      <div class="more">${ing}<ol class="do">${s.do.map(x=>`<li>${x}</li>`).join('')}</ol>${s.why?`<p class="why"><b>Why:</b> ${s.why}</p>`:''}${s.tip?`<p class="tip">${s.tip}</p>`:''}${acts}</div>
+      <button class="btn done-btn ${done?'ghost small':'gold'}" data-done="${s.id}">${done?'Done (undo)':'Mark done'}</button>
+    </div></li>`;
+}
+function shopRows(steps){const m=new Map();steps.forEach(s=>(s.ing||[]).forEach(i=>{if(i.k==null||i.k==='water')return;const e=m.get(i.k)||{a:0,b:0,r:false};e.a+=i.v;e.b+=i.v2??i.v;if(i.v2!=null)e.r=true;m.set(i.k,e)}));return [...m].map(([k,e])=>`<tr><td>${LBL[k]}</td><td>${e.r?gr(e.a,e.b):g(e.a)}</td></tr>`).join('')}
+function recipeHTML(id){
+  const R=RECIPES[id],steps=stepsOf(id),ci=curIdx(id,steps),t0=startOf(id),tot=totalOf(steps);
+  return `<header class="band hero"><div class="wrap">
+    <div class="t"><a class="back" href="#contents">← All pies</a><h1>${R.title}</h1><p class="sub">${R.sub}</p>${sizeToggle()}</div>
+    <div class="pie"><svg class="big" viewBox="-112 -112 224 224" data-pie="${id}" data-st="${stageOf(id,steps)}" role="img" aria-label="Pie progress"></svg><p class="stageTxt">${R.stages[stageOf(id,steps)]}</p></div>
+    <div class="plan">
+      <div class="times"><label for="startT">Start<input type="time" id="startT"></label><label for="readyT">Ready to slice<input type="time" id="readyT"></label><button class="btn gold" id="nowBtn">Start now</button></div>
+      <p class="note" id="planHint"></p>
+      <div class="bar"><i id="barFill"></i></div>
+      <p class="prog" id="progTxt"></p>
+      <div class="row"><button class="btn ghost small" id="jump">Go to current step</button><button class="btn ghost small" id="retime" hidden>Re-time from now</button><button class="btn ghost small" id="wake">${wl?'Screen stays on (tap to stop)':'Keep screen on'}</button></div>
+      <p class="note">${R.status}${deep()?' Deep-dish amounts are scaled estimates.':''} Timers only ring while this page is open.</p>
+    </div></div></header>
+  <section class="band"><div class="wrap">
+    <h2>Before you start</h2>
+    <p class="lede">Start to first slice takes ${fmtTot(tot)}, mostly chilling and cooling. Everything is in grams; amounts are for a ${deep()?'deep-dish':'standard'} 9-inch plate.</p>
+    <div class="two"><details><summary>Equipment</summary><ul>${R.equip.map(e=>`<li>${e}</li>`).join('')}</ul></details>
+    <details><summary>Shopping totals</summary><table class="shop">${shopRows(steps)}</table></details></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Steps</h2>
+    <p class="lede">Clock times are estimates from your start time. Steps marked “while…” happen during a wait in the step above them.</p>
+    <ol class="steps" id="steps">${steps.map((s,i)=>stepHTML(id,s,i,ci,t0)).join('')}</ol>
+  </div></section>
+  <section class="band" id="notesec"><div class="wrap">
+    <h2>Notes for next time</h2>
+    <label for="notes" class="lede" style="display:block">Saved in this browser only. Log your timings, how it set, and what you’d change.</label>
+    <textarea id="notes"></textarea>
+    <div class="row"><button class="btn ghost small" id="reset">Reset progress</button></div>
+    <p class="foot">${R.foot}</p>
+  </div></section>`;
+}
+function heroUpdate(id){
+  const steps=stepsOf(id),t0=startOf(id),tot=totalOf(steps),ci=curIdx(id,steps),n=steps.filter(s=>rs(id).done[s.id]).length,s0=rs(id).start;
+  if(document.activeElement!==$('startT'))$('startT').value=toInput(t0);
+  if(document.activeElement!==$('readyT'))$('readyT').value=toInput(t0+tot*60000);
+  const p=$('progTxt');p.textContent='';const b=document.createElement('strong');
+  if(ci<0){b.textContent='All done.';p.append(b,' Slice and enjoy.')}else{b.textContent=`${n} of ${steps.length} done.`;p.append(b,` Up next: ${steps[ci].title}.`)}
+  $('barFill').style.width=(n/steps.length*100)+'%';
+  $('retime').hidden=!s0||ci<0;
+  const ready=clock(t0+tot*60000).join(' ');
+  $('planHint').textContent=!s0?`Planned from right now, so it would be ready around ${ready}. Tap Start now when you begin, or set a ready time to work backward.`:s0>Date.now()?`Start at ${clock(s0).join(' ')} to be ready by ${ready}.`:`Started at ${clock(s0).join(' ')}, so it should be ready around ${ready}. If you fall behind, Re-time from now shifts the rest of the schedule.`;
+}
+const lastStage={};
+function drawPies(){document.querySelectorAll('svg[data-pie]').forEach(s=>{const id=s.dataset.pie,n=Number(s.dataset.st);s.innerHTML=DRAW[id](n);if(s.classList.contains('big')){if(lastStage[id]!=null&&lastStage[id]!==n&&!reduce)s.classList.add('pop');lastStage[id]=n}})}
+function render(){
+  const id=route();
+  $('app').innerHTML=id?recipeHTML(id):contentsHTML();
+  document.title=id?RECIPES[id].title:'Pie Recipe Book';
+  drawPies();
+  if(id){heroUpdate(id);$('notes').value=rs(id).notes||''}
+  renderDock();
+}
+function updateClocks(id){const t0=startOf(id);document.querySelectorAll('.clk').forEach(el=>{const t=clock(t0+Number(el.dataset.at)*60000);el.firstChild.textContent=t[0];el.lastChild.textContent=t[1]});heroUpdate(id)}
+
+/* ---------- timers ---------- */
+let ac=null;
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+function beep(){if(!ac)return;try{const t0=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),gn=ac.createGain(),s=t0+i*.28;o.frequency.value=i===2?1175:880;gn.gain.setValueAtTime(.0001,s);gn.gain.exponentialRampToValueAtTime(.35,s+.02);gn.gain.exponentialRampToValueAtTime(.0001,s+.22);o.connect(gn);gn.connect(ac.destination);o.start(s);o.stop(s+.25)}}catch(e){}}
+function ring(){try{if(navigator.vibrate)navigator.vibrate([250,120,250])}catch(e){}beep()}
+function renderDock(){
+  const d=$('dock');
+  d.innerHTML=st.timers.map(t=>`<div class="tm${t.fin?' fin':''}" data-id="${t.id}"><span class="tl">${t.label}${t.fin?' done':''}</span><b class="tr"></b><button class="btn small" data-stop="${t.id}">${t.fin?'Clear':'Stop'}</button></div>`).join('');
+  const on=st.timers.length>0;d.hidden=!on;document.body.classList.toggle('has-dock',on);
+  tickDock();
+}
+function tickDock(){st.timers.forEach(t=>{const el=document.querySelector(`.tm[data-id="${t.id}"] .tr`);if(el)el.textContent=fmtLeft(t.end-Date.now())})}
+function tick(){
+  const now=Date.now();let changed=false;
+  st.timers.forEach(t=>{if(!t.fin&&now>=t.end){t.fin=1;changed=true}if(t.fin&&t.rings<4&&now-t.last>5000){t.rings++;t.last=now;ring()}});
+  if(changed){save();renderDock();document.title='Timer done: Pie Recipe Book'}else tickDock();
+}
+function addTimer(m,l){
+  unlock();
+  st.timers=st.timers.filter(t=>!(t.label===l&&t.fin));
+  const live=st.timers.find(t=>t.label===l);
+  if(live){const el=document.querySelector(`.tm[data-id="${live.id}"]`);if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),700)}return}
+  st.timers.push({id:String(Date.now()),label:l,end:Date.now()+m*60000,fin:0,rings:0,last:0});
+  save();renderDock();
+}
+
+/* ---------- events ---------- */
+let wl=null,armed=false;
+document.addEventListener('click',e=>{
+  unlock();
+  const id=route(),T=e.target;
+  const sz=T.closest('[data-size]');if(sz){st.size=sz.dataset.size;save();render();return}
+  const stop=T.closest('[data-stop]');if(stop){st.timers=st.timers.filter(t=>t.id!==stop.dataset.stop);save();renderDock();if(!st.timers.some(t=>t.fin))document.title=id?RECIPES[id].title:'Pie Recipe Book';return}
+  if(!id)return;
+  const R=rs(id);
+  const dn=T.closest('[data-done]');
+  if(dn){const steps=stepsOf(id),s=steps.find(x=>x.id===dn.dataset.done),was=!!R.done[s.id];
+    if(was)delete R.done[s.id];else{R.done[s.id]=1;if(!R.start)R.start=Date.now()-(s.at+s.dur)*60000}
+    save();render();
+    if(!was){const ci=curIdx(id,steps);if(ci>=0){const el=$('st-'+steps[ci].id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+    return}
+  const tb=T.closest('.tbtn');if(tb){addTimer(Number(tb.dataset.m),`${RECIPES[id].short}: ${tb.dataset.l}`);return}
+  if(T.closest('#nowBtn')){R.start=Date.now();save();render();return}
+  if(T.closest('#retime')){const steps=stepsOf(id),ci=curIdx(id,steps);if(ci>=0){R.start=Date.now()-steps[ci].at*60000;save();render()}return}
+  if(T.closest('#jump')){const steps=stepsOf(id),ci=curIdx(id,steps),el=ci<0?$('notesec'):$('st-'+steps[ci].id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
+  if(T.closest('#wake')){toggleWake();return}
+  if(T.closest('#reset')){const b=$('reset');if(!armed){armed=true;b.textContent='Tap again to reset';setTimeout(()=>{armed=false;if($('reset'))$('reset').textContent='Reset progress'},4000);return}
+    armed=false;R.start=null;R.done={};R.ing={};save();render();return}
+});
+document.addEventListener('change',e=>{
+  const id=route();if(!id)return;const R=rs(id),T=e.target;
+  if(T.dataset&&T.dataset.ing){if(T.checked)R.ing[T.dataset.ing]=1;else delete R.ing[T.dataset.ing];save();return}
+  if(T.id==='startT'&&T.value){R.start=fromInput(T.value);save();render();return}
+  if(T.id==='readyT'&&T.value){let r=fromInput(T.value);if(r<Date.now())r+=864e5;R.start=r-totalOf(stepsOf(id))*60000;save();render()}
+});
+document.addEventListener('input',e=>{const id=route();if(id&&e.target.id==='notes'){rs(id).notes=e.target.value;save()}});
+async function toggleWake(){
+  const b=$('wake');
+  if(wl){try{await wl.release()}catch(e){}wl=null;b.textContent='Keep screen on';return}
+  try{wl=await navigator.wakeLock.request('screen');b.textContent='Screen stays on (tap to stop)';wl.addEventListener('release',()=>{wl=null;const w=$('wake');if(w)w.textContent='Keep screen on'})}
+  catch(e){b.textContent='Can’t keep the screen on here';b.disabled=true}
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render();
+setInterval(tick,500);
+setInterval(()=>{const id=route();if(id&&!rs(id).start)updateClocks(id)},30000);
+}
+</script>
+</body>
+</html>
