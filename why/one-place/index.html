@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One place to publish them all, one place to find them — Adam Overberg</title>
+<meta name="description" content="The third edition of why districtry exists: every level of government publishes on its own, and why every state should collect who governs where in one place." />
+<link rel="canonical" href="https://overberg.co/why/one-place/" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="One place to publish them all, one place to find them" />
+<meta property="og:description" content="Why every state should publish who governs where: one ordinary morning of broken government websites, and what one state already does about it." />
+<meta property="og:url" content="https://overberg.co/why/one-place/" />
+<meta property="og:image" content="https://overberg.co/images/social-why-one-place.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="One place to look. Third edition — overberg.co/why" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,2 37.2,26.8 61.3,18.9 42.4,32 61.3,45.1 37.2,37.2 32,62 26.8,37.2 2.7,45.1 21.6,32 2.7,18.9 26.8,26.8' fill='%23ec3013'/%3E%3C/svg%3E" />
+<script>
+  // Set theme before first paint: stored choice wins, else follow the OS.
+  (function () {
+    try {
+      var s = localStorage.getItem('overberg-theme');
+      var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<!-- GoatCounter — cookieless page counts -->
+<script data-goatcounter="https://overbergco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/style.css" />
+<style>
+  /* — page-specific: one reading column, like an article — */
+  .dek { font-size: 20px; line-height: 30px; margin: 22px 0 0; max-width: 40ch; }
+  .byline { font-size: 14px; line-height: 22px; margin: 28px 0 0; }
+  .article { padding: clamp(42px, 6vw, 72px) 0 clamp(56px, 8vw, 96px); max-width: 680px; }
+  .article p, .article li { font-size: 18px; line-height: 31px; }
+  .article p { margin: 0 0 24px; }
+  .article ul, .article ol { margin: 0 0 24px; padding-left: 24px; }
+  .article li { margin: 0 0 12px; }
+  .article li:last-child { margin-bottom: 0; }
+  .article .break { width: 64px; height: 2px; border: 0; margin: 44px 0; background: var(--color-divider); }
+  .article h2 {
+    font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.012em;
+    margin: 56px 0 18px;
+  }
+  .article h3 { font-size: 20px; line-height: 28px; letter-spacing: -0.005em; margin: 40px 0 10px; }
+  .article h2 + h3 { margin-top: 28px; }
+  .article > :first-child { margin-top: 0; }
+  .article > :last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <span class="nav-brand">
+    <a href="/">
+      <svg viewBox="0 0 64 64" aria-hidden="true" style="width:20px;height:20px;flex:none"><polygon points="32,2 37.2,26.8 61.3,18.9 42.4,32 61.3,45.1 37.2,37.2 32,62 26.8,37.2 2.7,45.1 21.6,32 2.7,18.9 26.8,26.8" fill="var(--color-accent)"/></svg>
+      Adam Overberg
+    </a>
+  </span>
+  <a href="/#work">Work</a>
+  <a href="/why/" aria-current="page">Why</a>
+  <a href="/#about">About</a>
+  <button type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Switch light / dark theme" title="Switch light / dark">
+    <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+  </button>
+  <a class="btn btn-primary" href="https://districtry.com/">Open districtry</a>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Why this exists &middot; Third edition</span>
+    <h1 class="display"><span class="line">One place to publish</span> <span class="line">them all, one place</span> <span class="line">to find them.</span></h1>
+    <p class="dek">Why every state should publish who governs where.</p>
+    <p class="byline muted78">Adam Overberg &middot; 4 December 2026 &middot; <a href="/why/">First edition</a> &middot; <a href="/why/still-incomplete/">Second edition</a></p>
+  </section>
+
+  <hr class="rule2" />
+
+  <article class="article">
+    <h2>One ordinary morning</h2>
+    <p>On December 4, districtry&rsquo;s morning check came back with eighteen errors, all of them caused by changes on government websites.</p>
+    <p>For context, districtry now covers all fifty states. You pick a spot on the map and it shows every district that includes it and who represents you there, from Congress down to the local school board. To keep those names up to date, about two hundred fifty small programs check government websites every week, reading each office&rsquo;s page and verifying that the names and seat counts still make sense.</p>
+    <p>That morning, five sites had started blocking automated readers (two state agencies, a state court system, a city, and a county). Three more, including two state legislatures and a major city council, moved their pages to new web addresses without redirects. Three pages contradicted themselves: an Illinois county listed eleven people for a ten-seat district, a state roster of county commissioners included the same district twice, and one town&rsquo;s name came through garbled. Three others changed their page layout enough that only part of the roster could be read, and the last four websites were just down.</p>
+    <p>Nothing about that morning was unusual, and nobody did anything wrong. Counties redesign their sites, cities switch vendors, and clerks sometimes add a newly elected member before taking the old one off. All of those are normal updates on their own, but when you have to read thousands of separate websites just to know who represents an address, routine maintenance breaks things constantly.</p>
+    <p>When a source fails, districtry falls back to the last verified copy and displays the date it was checked so it isn&rsquo;t guessing. That avoids showing bad data, though it means the map slowly goes stale until someone tracks down what changed.</p>
+    <h2>Every level, its own way</h2>
+    <p>In 2022, the Census Bureau counted more than 90,000 local governments in the United States. More than 12,000 are independent school districts and nearly 40,000 are special districts that run things like fire protection, parks, libraries, water, and soil conservation. Add counties, cities, towns, townships, the fifty states, and sovereign tribal nations and you have the full set of bodies that might govern a single address. As far as I have found, no office anywhere tracks who sits on all of them or where all of their boundaries run.</p>
+    <p>For someone who just wants to know who represents them, that setup is a real headache. If your property taxes jump, or a local board is voting on a zoning change or a school closing, figuring out who represents your street can mean bouncing across half a dozen websites, digging through scanned PDFs, or calling a clerk during business hours.</p>
+    <p>So why is it so hard to get all this information, in one location, in the same format?</p>
+    <p>The gaps look a little different at each level, though they come from the same root cause. At the state level, courts in Michigan, Minnesota, North Carolina, Oklahoma, and Tennessee ask automated readers not to read their lists of judges, and Mississippi&rsquo;s courts now block them too. At the county level, the Missouri Secretary of State says it has no statewide map of county commission districts. In fifty-six of Missouri&rsquo;s one hundred fourteen counties, plus the City of St. Louis, I still can&rsquo;t show which commissioner represents a given spot. A lot of the districts I do have in Missouri came from emailing clerks directly. People were generous with their time, and the replies came back in all kinds of formats: twelve PDFs (including pages from a plat book), three photos, a spreadsheet, a list of townships typed into an email, and one map file a computer could actually read. Every reply was accurate, though almost all of them had to be traced or converted by hand.</p>
+    <p>In Alabama, one county&rsquo;s map layer is still labeled as its 2012 commission districts. Under the 2020 census, its largest and smallest districts differ in population by more than twenty-five percent (well outside the roughly equal sizes redistricting requires), which strongly suggests the lines haven&rsquo;t been updated. Another county&rsquo;s map carries a note saying you need the county&rsquo;s permission to redistribute it. A third county&rsquo;s server has four layers named &ldquo;District 1 Polygon&rdquo; through &ldquo;District 4 Polygon&rdquo; without saying what office they&rsquo;re for. In a fourth county, the only copy I could find came from a private contractor because I haven&rsquo;t found a county office that publishes one.</p>
+    <p>Cities and towns are even harder. In six states, I haven&rsquo;t found any state office that lists who runs each city or town, which leaves nearly three thousand smaller places where the map can name the town but not its mayor or council. School boards are the single most common gap in the site&rsquo;s records. Tribal governments, which are sovereign nations outside state jurisdiction, come next, followed by special districts: a fire district or conservation board can tax and spend while having no public roster I can find.</p>
+    <p>The site keeps a written note for every one of these gaps so nothing on the map pretends to be complete. Across all fifty states, districtry logs 391 of these data gaps today (each one covering a missing or broken dataset, not a single town): 251 datasets I haven&rsquo;t found published anywhere, 119 that are out of date, incomplete, or in a format a computer can&rsquo;t read, and 21 published somewhere I&rsquo;ve been asked not to read or can&rsquo;t reach. Even when something is published, the reuse terms are all over the place. 27 of my sources have written terms, worded 25 ways, from a simple request for credit, to personal and non-commercial use only, to written permission to show a map on districtry and nowhere else.</p>
+    <p>I want to be careful about what those counts mean. They only reflect what I&rsquo;ve been able to find or what offices have sent me. If I haven&rsquo;t found a list, that doesn&rsquo;t mean it isn&rsquo;t out there somewhere. Still, I&rsquo;ve looked hard across fifty states, and it&rsquo;s the same pattern in every one of them: each level of government publishes on its own, in its own format, under its own terms, at web addresses that change without notice, if it publishes at all.</p>
+    <p>That might matter less if somebody else were already pulling it all together. For years, a free Google service let any app look up the elected officials for an address. Google announced in 2024 that it would shut that service down in April 2025. The commercial lists that are left cost money and usually forbid passing the data along. So basic public information about who represents you ends up scattered across thousands of local sites or locked behind a paid license.</p>
+    <h2>One state already does part of this</h2>
+    <p>I&rsquo;ve highlighted a lot of the challenges with aggregating district data across the US, but I&rsquo;d be remiss if I didn&rsquo;t also highlight the bright spots. A great example of unified jurisdiction data management is Wisconsin. Under Wisconsin law, every county clerk has to send a legislative office a report twice a year, by January 15 and July 15, confirming the boundaries of every city, town, village, ward, and county board district in the county along with a map in an approved electronic format. That office then publishes all seventy-two counties together as a single file.</p>
+    <p>In practice, that one rule makes a huge difference. In Illinois, getting county board districts onto the map took about two months of separate work, going county by county through PDFs, emails, and certified election results. In Wisconsin, all seventy-two counties took one afternoon. The statewide file wasn&rsquo;t perfect (one county&rsquo;s submission had quietly merged two districts into one, which I caught by checking the county&rsquo;s own map), but double-checking one county against its own map is a lot easier than rebuilding seventy-two counties from scratch.</p>
+    <p>Other states do parts of this too. Indiana requires every conservancy district to tell the state who its directors are. That doesn&rsquo;t guarantee every district files (six didn&rsquo;t send a list this year), but because the state keeps the roster, at least you can see which ones are missing.</p>
+    <h2>A vision for data clarity in every state</h2>
+    <p>My pitch is to take that same idea that Wisconsin has employed and apply it to every level of government a state creates. States, rather than the federal government, are the right place to handle this: local governments exist under state law, and states already run the election boards, secretaries of state, and mapping offices that collect local filings.</p>
+    <p>Once or twice a year, every elected body created by the state, from the county board down to the smallest fire district, would send one state office the same short report: each seat, who holds it, when the term ends, whether it&rsquo;s elected at large or by district and the boundary lines. The state office would publish all of it together in one place, at a web address that doesn&rsquo;t change, as a file a computer can read, stamped with the date each body last confirmed it. It would be free for anyone to reuse with no more than credit and open to automated readers so a tool can check one file instead of thousands of sites. When a body doesn&rsquo;t report, the state would note that too, so the gap is on the record.</p>
+    <p>None of this requires collecting new information. Election offices already track every race and precinct to print ballots and every board knows who its members are to hold a legal meeting. It&rsquo;s just a matter of sending a copy of what they already keep to one place in a consistent format.</p>
+    <h2>The case AGAINST better data</h2>
+    <p>There are a few reasonable arguments against this, and they&rsquo;re worth taking seriously.</p>
+    <p>The biggest concern is cost, especially for small offices. One Illinois county clerk told me their voting district lines exist only on paper. Another county&rsquo;s official web address, straight from the state&rsquo;s own directory, led to a parked domain. A township with a part-time clerk doesn&rsquo;t have a GIS department, and requiring it to generate digital map files on a deadline would just pile on another unfunded mandate. The fix is to put the technical work at the state level instead of the county. A state office can publish a standard file while letting small clerks send in a scanned map or a typed list and handling the conversion once for everybody. It&rsquo;s also worth looking at what the current setup already costs. Every email I send takes a clerk&rsquo;s time to answer, and I&rsquo;m just one person. Newsrooms, campaigns, nonprofits, and other developers are all writing to the same offices asking for the same facts. Sending one short report a year to one state office would probably save small clerks more time than it takes.</p>
+    <p>The second concern is privacy. People worry, fairly, that a statewide directory of local officials turns into a list of where to find them at home. That&rsquo;s why the report should only cover the seat, the official&rsquo;s name, the term, and the office&rsquo;s official contact details. No home addresses, ever. I&rsquo;ve never published one on districtry and no state should either. The names are already public in certified election results; what&rsquo;s missing is having them in one current list.</p>
+    <p>The third is local control. Counties, cities, and special districts are protective of how they draw their lines and run their offices and a state requirement can feel like an order from the capital. Nothing in a reporting standard changes how a local body draws a district, runs an election, or holds a meeting; it just asks for a copy of the result. States already require far more from the governments they create, including budgets, audits, campaign finance filings and, in Wisconsin and Indiana, this exact kind of report.</p>
+    <p>The fourth is that government websites block automated readers for legitimate reasons. Some get hammered by crawlers and others are just protecting small servers. I respect that: when a site asks automated readers to stay out, mine stays out and I don&rsquo;t try to bypass security checks. That&rsquo;s actually another argument for one central file. One state file read once a week puts a lot less load on government servers than hundreds of tools scraping thousands of local sites and it lets local offices block crawlers without cutting the public off from basic facts about its government.</p>
+    <p>The last objection is accuracy. A central file can still be wrong, as Wisconsin&rsquo;s was for one county. That&rsquo;s fair and each local office should remain the authority on its own lines. Still, one dated file that anyone can inspect is much easier to check and fix than hundreds of separate local pages, because everyone using it sees the same error and knows where to report it.</p>
+    <h2>Where this ends up</h2>
+    <p>I started districtry to answer one question in Chicago. Now it covers all fifty states, at least in part, and most of the gaps left aren&rsquo;t technical problems. The data just isn&rsquo;t gathered in one place.</p>
+    <p>A state that collected what its own governments already know could close most of its gaps within a year or two. Residents could see who represents them in seconds, and the people holding those seats would be easier to reach, especially in smaller communities where they&rsquo;re hardest to find today. I&rsquo;ll keep emailing offices one at a time because it does work, even if it&rsquo;s slow. Nobody should have to do it that way, though.</p>
+    <p>If you work in state or local government and know where any of this information is kept, please <a href="https://districtry.com/feedback.html">let me know</a>. If you don&rsquo;t, consider asking your state legislators whether your state keeps a list like this and sending them this page.</p>
+  </article>
+
+</div>
+
+<section class="close">
+  <div class="wrap">
+    <h3><span class="line">From what I&rsquo;ve seen across fifty states,</span> <span class="line">the information is already out there.</span> <span class="line">It just isn&rsquo;t in one place.</span></h3>
+    <div class="row" style="margin-top:42px">
+      <a class="btn btn-ghost" href="https://districtry.com/">See what&rsquo;s on the map &rarr;</a>
+      <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.districtry.app&amp;referrer=utm_source%3Doverberg.co%26utm_campaign%3Dwhy-one-place">Get the Android app &rarr;</a>
+      <a class="btn btn-ghost" href="/why/still-incomplete/">Read the second edition &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Adam Overberg</span>
+    <a href="mailto:hello@overberg.co">hello@overberg.co</a>
+    <a href="/">Home</a>
+    <a href="https://districtry.com/ai.html">How I use AI</a>
+    <a href="https://github.com/ThursdaysFamous">GitHub</a>
+    <a href="https://www.linkedin.com/in/adammoverberg/">LinkedIn</a>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('overberg-theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

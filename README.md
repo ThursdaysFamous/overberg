@@ -21,6 +21,10 @@ GitHub Pages (`CNAME` → `overberg.co`, `.nojekyll`).
   — the second edition (October 2026): why districtry is still incomplete, the
   six reasons its recorded gaps keep coming up, and what a state could publish to
   close most of them. Its numbers are a dated snapshot, typed by hand.
+- `why/one-place/index.html` → **[overberg.co/why/one-place](https://overberg.co/why/one-place/)**
+  — the third edition (December 2026): why every state should collect who governs
+  where, at every level of government, in one place. Its numbers are a dated
+  snapshot, typed by hand.
 
 - `3.14159/index.html` → **[overberg.co/3.14159](https://overberg.co/3.14159/)**
   — a pie recipe book, linked from the π in the home page footer. Three pies on
