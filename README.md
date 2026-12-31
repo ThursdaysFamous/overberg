@@ -26,6 +26,11 @@ GitHub Pages (`CNAME` → `overberg.co`, `.nojekyll`).
   where, at every level of government, in one place. Its numbers are a dated
   snapshot, typed by hand.
 
+- `2026-in-review/index.html` → **[overberg.co/2026-in-review](https://overberg.co/2026-in-review/)**
+  — districtry's 2026 in review (December 2026): from the Chicago map in July
+  to all fifty states in November, what the map does now, who used it, and
+  what comes next. Its numbers are a dated snapshot, typed by hand.
+
 - `3.14159/index.html` → **[overberg.co/3.14159](https://overberg.co/3.14159/)**
   — a pie recipe book, linked from the π in the home page footer. Three pies on
   one all-butter crust, written in grams, with a standard/deep-dish switch,
